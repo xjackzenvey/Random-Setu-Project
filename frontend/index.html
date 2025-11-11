@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Setu Project.</title>
+    <!-- 引入 Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 配置 Tailwind CSS 使用 Inter 字体 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#6366F1', // Indigo
+                        'primary-dark': '#4338CA',
+                        'background': '#1F2937', // Dark Slate
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-background min-h-screen flex flex-col items-center p-4 font-sans text-gray-100">
+
+    <div class="text-center my-8">
+        <h1 class="text-4xl font-extrabold tracking-tight" id="mainTitle">Random Setu Proj. </h1>
+        <p class="text-gray-400 mt-2" id="subTitle">点击按钮获取一张新图像及其相关标签。</p>
+    </div>
+
+    <!-- 主内容容器 - 响应式布局：桌面端为横向排列，移动端为纵向排列 -->
+    <main class="w-full max-w-6xl flex flex-col md:flex-row gap-6 bg-gray-800/50 p-6 rounded-2xl shadow-2xl">
+
+        <!-- 1. 图像显示框 -->
+        <div id="image-display-area" class="flex-1 flex flex-col items-center justify-center min-w-0">
+            <div class="w-full h-96 md:h-[40rem] bg-gray-700/30 rounded-xl overflow-hidden shadow-lg flex items-center justify-center relative">
+                <img id="display-image" 
+                     src="https://placehold.co/800x600/374151/d1d5db?text=等待图像" 
+                     alt="随机图像" 
+                     class="max-w-full max-h-full object-contain transition-opacity duration-500 rounded-xl"
+                     onerror="this.onerror=null; this.src='https://placehold.co/800x600/EF4444/FFFFFF?text=图像加载失败';"
+                >
+                <div id="loading-indicator" class="hidden absolute top-0 left-0 w-full h-full flex items-center justify-center bg-gray-900/70 rounded-xl">
+                    <svg class="animate-spin -ml-1 mr-3 h-10 w-10 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span class="text-xl font-medium text-white">加载中...</span>
+                </div>
+            </div>
+            
+            <!-- 2. 获取随机图像按钮 -->
+            <button id="fetch-button" 
+                    class="btn-animation mt-6 px-8 py-3 bg-primary text-white font-bold rounded-full shadow-xl hover:bg-primary-dark focus:outline-none focus:ring-4 focus:ring-primary/50 transition-colors"
+            >
+                获取随机图像
+            </button>
+        </div>
+
+        <!-- 3. 磨砂竖直长方形显示图像的标签 -->
+        <div id="tags-area" class="md:w-72 w-full md:h-[40rem] glass-morphism rounded-2xl p-6 shadow-2xl flex-shrink-0">
+            <h2 class="text-2xl font-semibold mb-4 text-primary">图像标签</h2>
+            <div id="tags-list" class="space-y-3 text-gray-200">
+                <p class="text-gray-400">请点击按钮加载图像和标签。</p>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="message-box" class="fixed bottom-4 right-4 bg-red-600 text-white p-3 rounded-lg shadow-xl hidden z-50 transition-opacity duration-300 opacity-0">
+        <!-- 错误信息将显示在此处 -->
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

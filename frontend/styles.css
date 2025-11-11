@@ -1,0 +1,20 @@
+        /* 自定义按钮动画 */
+        .btn-animation {
+            transition: all 0.2s ease-in-out;
+            transform: scale(1);
+        }
+        .btn-animation:hover {
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.5), 0 4px 6px -2px rgba(79, 70, 229, 0.05);
+            transform: scale(1.05);
+        }
+        .btn-animation:active {
+            transform: scale(0.95);
+            box-shadow: none;
+        }
+
+        /* 磨砂玻璃效果的容器 */
+        .glass-morphism {
+            background-color: rgba(255, 255, 255, 0.05); /* 极浅的半透明背景 */
+            backdrop-filter: blur(10px); /* 磨砂效果 */
+            border: 1px solid rgba(255, 255, 255, 0.1); /* 轻微的边框 */
+        }
